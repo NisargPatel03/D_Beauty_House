@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-black: #1A0F08;
+  --color-soft-cream: #F5EDE6;
+  --color-blush-pink: #E8B4BC;
+  --color-gold: #D4AF87;
+  
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+}
+
+:root {
+  --bg-color: #F5EDE6;
+  --fg-color: #1A0F08;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+.dark {
+  --bg-color: #1A0F08;
+  --fg-color: #F5EDE6;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--fg-color);
+  font-family: var(--font-sans);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@utility glass-dark {
+  background: rgba(26, 15, 8, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 135, 0.1);
+}
+
+@utility text-gradient-gold {
+  background: linear-gradient(135deg, #D4AF87 0%, #E8B4BC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
